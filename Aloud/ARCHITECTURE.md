@@ -290,7 +290,7 @@ architectural one, and none of it changes the pipeline above:
 
 ## See also
 
-- **[`docs/ios-speech/`](../../docs/ios-speech/README.md)** — the iOS speech stack API by
+- **[`docs/ios-speech/`](https://github.com/luckyarthur/ArthurCode/blob/main/docs/ios-speech/README.md)** — the iOS speech stack API by
   API, and the thirteen-step build order, both with code. Start there to build one of
   these; this document is the architecture analysis that explains *why* it is shaped
   this way.

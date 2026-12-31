@@ -8,20 +8,20 @@ against the music. No accounts, no network, no backend.
 ## Run it
 
 ```bash
-cd apps/ios && xcodegen generate && open Sing.xcodeproj
+cd Sing && xcodegen generate && open Sing.xcodeproj
 ```
 
 `Sing.xcodeproj` is generated from `project.yml` (`brew install xcodegen`) and is
 gitignored — regenerate it after adding files. From the command line:
 
 ```bash
-cd apps/ios && xcodebuild -project Sing.xcodeproj -scheme Sing -sdk iphonesimulator -destination 'platform=iOS Simulator,name=iPhone 16 Plus' -derivedDataPath build build
+cd Sing && xcodegen generate && xcodebuild -project Sing.xcodeproj -scheme Sing -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build build
 ```
 
 ## Layout
 
 ```
-apps/ios/
+Sing/
   project.yml                  XcodeGen spec (bundle id, Info.plist, iOS 17 target)
   Sing/
     Sources/
@@ -43,7 +43,8 @@ inside them are PascalCase as usual for Swift.
 ## Songs
 
 The backing tracks and the lyric timings are **generated from one score** by
-`scripts/karaoke_assets.py`, so they can't drift apart:
+`scripts/karaoke_assets.py`. Both the tracks and timing data are bundled with
+Sing. To regenerate them, run these commands from the `Sing/` project folder.
 
 ```bash
 python3 scripts/karaoke_assets.py    # needs numpy, scipy and ffmpeg
@@ -55,8 +56,8 @@ notes and their lengths in beats. The script renders piano, bass, pad and a soft
 guide melody (so a singer can find the pitch), writes the mix as MP3, and emits
 `songs.json` with each word's start/end in seconds.
 
-To add a song: append a spec to `SONGS` in that script and re-run it. Nothing in
-the app needs to change.
+To add a song, append its specification to `SONGS` in `scripts/karaoke_assets.py`
+and rerun that script.
 
 Two of the three songs are originals written for this app; "Twinkle, Twinkle,
 Little Star" is traditional. Don't add commercial recordings to `Resources/` —

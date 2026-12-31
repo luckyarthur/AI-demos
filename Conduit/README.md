@@ -11,14 +11,14 @@ first; this file is how to run the thing.
 ## Run it
 
 ```bash
-cd apps/ios-conduit && xcodegen generate && open Conduit.xcodeproj
+cd Conduit && xcodegen generate && open Conduit.xcodeproj
 ```
 
 `Conduit.xcodeproj` is generated from `project.yml` (`brew install xcodegen`)
 and is gitignored — regenerate after adding files. From the command line:
 
 ```bash
-cd apps/ios-conduit && xcodebuild -project Conduit.xcodeproj -scheme Conduit -sdk iphonesimulator -destination 'platform=iOS Simulator,name=iPhone 16 Plus' -derivedDataPath build build
+cd Conduit && xcodegen generate && xcodebuild -project Conduit.xcodeproj -scheme Conduit -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build build
 ```
 
 ## Trying it without a paid developer account
@@ -46,7 +46,7 @@ on **Allow LAN** in Settings to point a real device's Wi-Fi proxy at it.
 ## Layout
 
 ```
-apps/ios-conduit/
+Conduit/
   project.yml                     XcodeGen spec: the app target and the extension target
   ARCHITECTURE.md                 the Shadowrocket analysis and what maps to what
   Core/                           compiled into BOTH targets — the shared engine
@@ -114,7 +114,7 @@ Two gaps, both deliberate and both explained in `ARCHITECTURE.md`:
 - **The engine restarts rather than mutates.** Editing rules or ports while
   running rebuilds the listeners, because a compiled rule list is not safe to
   swap underneath live connections.
-- **The app icon is generated:** `python3 scripts/conduit_icon.py` (needs Pillow).
+- **App icon.** From the `Conduit/` directory, run `python3 scripts/conduit_icon.py` (needs Pillow).
 
 ## Legality
 

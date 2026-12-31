@@ -42,7 +42,7 @@ an Apple Silicon Mac running macOS 26 with Apple Intelligence enabled, the
 simulator borrows the host's model.
 
 ```bash
-cd apps/ios-diction && xcodegen generate && open Diction.xcodeproj
+cd Diction && xcodegen generate && open Diction.xcodeproj
 ```
 
 `Diction.xcodeproj`, `Diction/Info.plist` and `build/` are generated and
@@ -80,7 +80,7 @@ Diction/Sources/
   models/
     spoken-form.swift       the @Generable schema — the whole idea
     passage, passage-store, sample-passages, settings
-  intelligence/             ported from apps/ios-margin — see ARCHITECTURE §6
+  intelligence/             ported from Margin — see ARCHITECTURE §6
     model-availability, session-factory, generation-options, generation-errors
     normaliser.swift        the model call, plus chunking
   speech/
@@ -106,7 +106,7 @@ text, which is the only place in the app that knows the two strings differ.
 - **Deliberately smaller than Aloud.** Live speech only, no pre-rendering, no
   `AVAudioEngine`, no library, no import formats, no speech marks beyond
   `willSpeakRangeOfSpeechString`. All of that exists in
-  [`apps/ios-aloud`](../ios-aloud); rebuilding it here would bury the one idea.
+  [`Aloud`](../Aloud); rebuilding it here would bury the one idea.
 - **A consequence of that:** rate changes need a stop and re-speak, because
   `AVSpeechUtterance.rate` is fixed once speaking starts. Aloud's answer is
   `AVAudioUnitTimePitch` over rendered audio, which needs the pre-render

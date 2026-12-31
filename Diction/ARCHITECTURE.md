@@ -42,7 +42,7 @@ range that comes back from `willSpeakRangeOfSpeechString` indexes a document
 that exists nowhere on screen.
 
 **This repo has already met this problem once and refused it.**
-[`docs/ios-speech/01`](../../docs/ios-speech/01-ios-speech-stack.md) §2 rejects
+[`docs/ios-speech/01`](https://github.com/luckyarthur/ArthurCode/blob/main/docs/ios-speech/01-ios-speech-stack.md) §2 rejects
 SSML for exactly this reason — marker `textRange`s would index the SSML string,
 so "every offset in your app is silently wrong unless you map back", and Aloud
 declines to use SSML at all. Model-rewritten text is the same wound in a new
@@ -69,7 +69,7 @@ model also fixed a typo is a diff you cannot interpret at all.
 **Ask the model for offsets.** `{ start: 15, end: 21, spoken: "fourteen
 hundred dollars" }` solves it, on paper. In practice it is the single worst
 thing you can ask a 3B model for. Counting characters is arithmetic;
-[`03` §6](../../docs/ios-foundation-models/03-prompting-and-schemas.md) puts
+[`03` §6](https://github.com/luckyarthur/ArthurCode/blob/main/docs/ios-foundation-models/03-prompting-and-schemas.md) puts
 "confident and wrong about arithmetic" in the not-fixable-by-prompting row. An
 off-by-two does not fail loudly — it shifts every highlight after it by two
 characters for the rest of the document.
@@ -204,7 +204,7 @@ passages, not on everything.
 
 ## 6. What reusing Margin's intelligence layer actually cost
 
-[`apps/ios-margin/ARCHITECTURE.md`](../ios-margin/ARCHITECTURE.md) §5 claims
+[`Margin/ARCHITECTURE.md`](../Margin/ARCHITECTURE.md) §5 claims
 that everything in its `intelligence/` folder except the schemas and the tool is
 product-agnostic, and would be "reused verbatim" by a second product. Diction is
 the first test of that claim, so here is the measurement rather than the
@@ -232,9 +232,9 @@ Margin's §5 has been corrected to say this.
 ## See also
 
 - [README.md](README.md) — how to run it, and what each check actually verified.
-- [`docs/ios-foundation-models/04-directing-speech.md`](../../docs/ios-foundation-models/04-directing-speech.md) — the framework material this app backs.
-- [`docs/ios-speech/`](../../docs/ios-speech/) — synthesis itself: voices, marks, Personal Voice.
-- [`apps/ios-aloud/ARCHITECTURE.md`](../ios-aloud/ARCHITECTURE.md) — the full reading-app version of the speech pipeline Diction only samples.
+- [`docs/ios-foundation-models/04-directing-speech.md`](https://github.com/luckyarthur/ArthurCode/blob/main/docs/ios-foundation-models/04-directing-speech.md) — the framework material this app backs.
+- [`docs/ios-speech/`](https://github.com/luckyarthur/ArthurCode/tree/main/docs/ios-speech/) — synthesis itself: voices, marks, Personal Voice.
+- [`Aloud/ARCHITECTURE.md`](../Aloud/ARCHITECTURE.md) — the full reading-app version of the speech pipeline Diction only samples.
 
 ## Sources
 

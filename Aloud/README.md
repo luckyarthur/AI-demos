@@ -15,14 +15,14 @@ No network, no account, no API key. Voices come from the device.
 ## Run it
 
 ```bash
-cd apps/ios-aloud && xcodegen generate && open Aloud.xcodeproj
+cd Aloud && xcodegen generate && open Aloud.xcodeproj
 ```
 
 `Aloud.xcodeproj` is generated from `project.yml` (`brew install xcodegen`) and
 is gitignored — regenerate after adding files. From the command line:
 
 ```bash
-cd apps/ios-aloud && xcodebuild -project Aloud.xcodeproj -scheme Aloud -sdk iphonesimulator -destination 'platform=iOS Simulator,name=iPhone 16 Plus' -derivedDataPath build build
+cd Aloud && xcodegen generate && xcodebuild -project Aloud.xcodeproj -scheme Aloud -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build build
 ```
 
 ## What to try
@@ -74,4 +74,4 @@ Aloud/Sources/
   0.4 MB a minute. Settings shows the total and clears it. They are derived data;
   deleting them costs a re-render and nothing else.
 - **The simulator** has few voices installed and renders slower than a device.
-- `scripts/aloud_icon.py` redraws the app icon.
+- Run `python3 scripts/aloud_icon.py` from `Aloud/` to redraw the app icon.

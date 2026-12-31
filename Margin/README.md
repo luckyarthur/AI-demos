@@ -42,7 +42,7 @@ Intelligence enabled, the simulator borrows the host's model, so a simulator run
 is enough to exercise everything.
 
 ```bash
-cd apps/ios-margin && xcodegen generate && open Margin.xcodeproj
+cd Margin && xcodegen generate && open Margin.xcodeproj
 ```
 
 Then pick an iOS 26 simulator and run. `Margin.xcodeproj`, `Margin/Info.plist`
@@ -109,8 +109,7 @@ is streaming, tool use and overflow recovery in one place.
   right setting for a new app and should be switched on — but only once this
   compiles, since until then it would bury real API mistakes under actor
   isolation errors.
-- **Deployment target is iOS 26.0**, which makes this the only app in the repo
-  that is not on 17.0. Foundation Models has no back-deployment.
+- **Margin and Diction target iOS 26.0** to use Foundation Models.
 - The four seeded entries share people and places on purpose. A search tool over
   unrelated entries can only return nothing, and a tool that always returns
   nothing is indistinguishable from a broken one.

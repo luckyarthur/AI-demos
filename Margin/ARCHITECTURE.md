@@ -300,9 +300,9 @@ you decide whether a retry button is honest, how streaming is drained. A second
 product reuses all of that.
 
 > **Corrected after building one.** This section previously claimed those files
-> would be "reused verbatim". [`apps/ios-diction`](../ios-diction) is the first
+> would be "reused verbatim". [`Diction`](../Diction) is the first
 > second product, and the measurement is in
-> [its ARCHITECTURE §6](../ios-diction/ARCHITECTURE.md): `model-availability.swift`
+> [its ARCHITECTURE §6](../Diction/ARCHITECTURE.md): `model-availability.swift`
 > differed by 17 lines of 120 and **every one was a user-facing string or a doc
 > comment**; `generation-errors.swift` differed by 34 of 104, all copy plus one
 > deleted case; `generation-options.swift` collapsed to a single profile; and
@@ -312,17 +312,17 @@ product reuses all of that.
 
 **Writing Tools, Image Playground and `SpeechAnalyzer`**, which are separate iOS
 26 frameworks and not reachable through `FoundationModels`. Where they sit is
-covered in [`docs/ios-foundation-models/01-foundation-models-stack.md`](../../docs/ios-foundation-models/01-foundation-models-stack.md).
+covered in [`docs/ios-foundation-models/01-foundation-models-stack.md`](https://github.com/luckyarthur/ArthurCode/blob/main/docs/ios-foundation-models/01-foundation-models-stack.md).
 
 ---
 
 ## See also
 
 - [README.md](README.md) — how to run it, and what has actually been verified.
-- [`docs/ios-foundation-models/`](../../docs/ios-foundation-models/) — the
+- [`docs/ios-foundation-models/`](https://github.com/luckyarthur/ArthurCode/tree/main/docs/ios-foundation-models/) — the
   framework itself: every API and its gotcha, the build order, and how to get
   usable output from a small model.
-- [`apps/ios-aloud/ARCHITECTURE.md`](../ios-aloud/ARCHITECTURE.md) — the same
+- [`Aloud/ARCHITECTURE.md`](../Aloud/ARCHITECTURE.md) — the same
   analysis for on-device speech, and the document this one is modelled on.
 
 ## Sources
