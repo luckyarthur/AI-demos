@@ -1,0 +1,15 @@
+.DS_Store
+__pycache__/
+*.xcuserstate
+xcuserdata/
+DerivedData/
+build/
+
+# XcodeGen creates these from each project's project.yml.
+*.xcodeproj/
+/Sing/Sing/Info.plist
+/Aloud/Aloud/Info.plist
+/Conduit/Conduit/Info.plist
+/Conduit/ConduitTunnel/Info.plist
+/Diction/Diction/Info.plist
+/Margin/Margin/Info.plist
